@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ask Her Out</title>
+
+  <style>
+    /* author - deepak tiwari */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffe5e5;
+    }
+
+    .container {
+      display: none;
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+      gap: 20px;
+      max-width: 500px;
+      margin: 20px;
+    }
+
+    .container.active {
+      display: flex;
+    }
+
+    .container .tenor-gif-embed {
+      max-width: 200px;
+    }
+
+    .container .btn {
+      display: flex;
+      gap: 25px;
+    }
+
+    .btn a {
+      text-decoration: none;
+      color: #111;
+      background: #fff;
+      padding: 10px 25px;
+      border-radius: 8px;
+      box-shadow: 0.5rem 1rem 3rem hsl(0, 0%, 0%, 0.3);
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="container active" id="page1">
+    <div class="tenor-gif-embed" data-postid="22885016"></div>
+    <h1>DO you love me? 🤗</h1>
+    <p>~Sumit is all yours</p>
+    <div class="btn">
+      <a onclick="showPage(5)">Yes</a>
+      <a onclick="showPage(2)">No</a>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="container" id="page2">
+    <div class="tenor-gif-embed" data-postid="22050818"></div>
+    <h1>Please think again! 🙄</h1>
+    <p>itni jaldi nahi matt bolo😥</p>
+    <div class="btn">
+      <a onclick="showPage(5)">Yes</a>
+      <a onclick="showPage(3)">No</a>
+    </div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="container" id="page3">
+    <div class="tenor-gif-embed" data-postid="15195810"></div>
+    <h1>Ek aur baar Soch lo! 😣</h1>
+    <p>kyu aisa kar rahi ho 😣</p>
+    <div class="btn">
+      <a onclick="showPage(5)">Yes</a>
+      <a onclick="showPage(4)">No</a>
+    </div>
+  </div>
+
+  <!-- PAGE 4 -->
+  <div class="container" id="page4">
+    <div class="tenor-gif-embed" data-postid="15974530976611222074"></div>
+    <h1>Baby Man jao na! Kitna bhav khaogi 😭</h1>
+    <p>bhut glt baat hai yaar😭</p>
+    <div class="btn">
+      <a onclick="showPage(5)">Yes</a>
+      <a href="#" id="move-random">No</a>
+    </div>
+  </div>
+
+  <!-- PAGE 5 -->
+  <div class="container" id="page5">
+    <div class="tenor-gif-embed" data-postid="253027946666209433"></div>
+    <h1>Hehehehe, I knew it! Love you a lot 😘</h1>
+  </div>
+
+  <!-- TENOR SCRIPT (ONLY ONCE, BUT ALL GIFs WORK) -->
+  <script async src="https://tenor.com/embed.js"></script>
+
+  <!-- ORIGINAL JS (UNCHANGED LOGIC) -->
+  <script>
+    function showPage(n) {
+      document.querySelectorAll(".container").forEach(c => c.classList.remove("active"));
+      document.getElementById("page" + n).classList.add("active");
+    }
+
+    function moveRandomEl(elm) {
+      elm.style.position = "absolute";
+      elm.style.top = Math.floor(Math.random() * 90 + 5) + "%";
+      elm.style.left = Math.floor(Math.random() * 90 + 5) + "%";
+    }
+
+    const moveRandom = document.getElementById("move-random");
+
+    moveRandom.addEventListener("mouseenter", function (e) {
+      moveRandomEl(e.target);
+    });
+
+    moveRandom.addEventListener("touchstart", function (e) {
+      moveRandomEl(e.target);
+    });
+  </script>
+
+</body>
+</html>
